@@ -61,7 +61,7 @@ export function About() {
               Travel should feel <em className="text-[#f26430]">like you.</em>
             </h1>
             <p className="mt-8 max-w-[510px] text-[17px] leading-8 text-[#092544]/65">
-              We are a small team of curious planners who believe remarkable trips are made from good questions, clear choices, and care you can feel.
+              Our approach is simple: remarkable trips are made from good questions, clear choices, and care you can feel.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-5">
               <a href="#contact" className="group inline-flex items-center gap-3 rounded-full bg-[#f26430] px-6 py-4 text-[11px] font-bold uppercase tracking-[.16em] text-white shadow-[0_14px_28px_rgba(242,100,48,.2)] transition-all hover:-translate-y-1 hover:bg-[#d95122]">
@@ -187,7 +187,7 @@ export function About() {
           <div className="flex flex-col justify-between gap-5 border-b border-[#092544]/15 pb-8 sm:flex-row sm:items-end">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#f26430]">The people behind your journey</p>
-              <h2 className="mt-4 font-['Playfair_Display'] text-4xl tracking-[-0.03em] text-[#092544]">A small team, deeply invested.</h2>
+              <h2 className="mt-4 font-['Playfair_Display'] text-4xl tracking-[-0.03em] text-[#092544]">Deeply invested in your journey.</h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-[#092544]/55">Thoughtful support before, during, and after you go.</p>
           </div>
