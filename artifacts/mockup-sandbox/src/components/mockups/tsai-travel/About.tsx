@@ -72,7 +72,7 @@ export function About() {
               </a>
             </div>
             <div className="mt-14 flex gap-10 border-t border-[#092544]/12 pt-6">
-              <div><p className="font-['Playfair_Display'] text-3xl text-[#092544]">500<span className="text-[#f26430]">+</span></p><p className="mt-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#092544]/50">Trips thoughtfully planned</p></div>
+              <div><p className="font-['Playfair_Display'] text-3xl text-[#092544]">125<span className="text-[#f26430]">+</span></p><p className="mt-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#092544]/50">Trips thoughtfully planned</p></div>
               <div><p className="font-['Playfair_Display'] text-3xl text-[#092544]">99<span className="text-[#f26430]">%</span></p><p className="mt-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#092544]/50">Happy travelers</p></div>
             </div>
           </div>
