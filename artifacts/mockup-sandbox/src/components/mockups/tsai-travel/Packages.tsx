@@ -50,15 +50,6 @@ const packages = [
     image: "/__mockup/images/tsai-gallery-kyoto.jpg",
     accent: "from-[#6a3e52] to-[#251c39]",
   },
-  {
-    category: "Events & places" as const,
-    eyebrow: "Mountain railways / alpine lakes / fresh air",
-    title: "Swiss Alps Mountain Lakes",
-    service: "Destination experience",
-    description: "Ride scenic mountain railways, hike crystal-clear alpine lakes, and breathe in some of Europe’s purest air.",
-    image: "/__mockup/images/tsai-north-america.jpg",
-    accent: "from-[#3c7890] to-[#213f4c]",
-  },
 ];
 
 export function Packages() {
