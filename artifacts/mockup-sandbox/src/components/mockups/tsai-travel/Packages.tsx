@@ -2,68 +2,68 @@ import { useMemo, useState } from "react";
 import { AppLayout } from "./_shared/AppLayout";
 import { ArrowRight, Check, ChevronDown, Compass, MessageCircle, SlidersHorizontal, X } from "lucide-react";
 
-type Region = "All" | "Africa" | "Asia" | "Europe" | "North America";
+type PackageCategory = "All" | "International Tours" | "Family Vacation Packages" | "Honeymoon Trips" | "Group Travel Plans";
 
 const packages = [
   {
-    region: "Africa" as const,
-    eyebrow: "Wide open / slow mornings",
-    title: "The Great Migration",
-    destinations: "Kenya · Tanzania",
-    type: "Wildlife & wonder",
-    price: "$4,850",
-    duration: "10 days",
+    category: "International Tours" as const,
+    eyebrow: "Many places / one seamless story",
+    title: "International Tours",
+    destinations: "Africa · Asia · Europe · The Americas",
+    type: "Multi-country discovery",
+    price: "$3,250",
+    duration: "10–14 days",
     image: "/__mockup/images/tsai-africa.jpg",
-    details: ["Private conservancy stays", "Daily game drives with local guides", "One restorative night under canvas"],
+    details: ["Multi-country itineraries shaped around your pace", "Culturally informed local experiences", "Stays, transfers and reservations coordinated"],
     accent: "from-[#d66c3e] to-[#7d3e2e]",
   },
   {
-    region: "Asia" as const,
-    eyebrow: "Old paths / new perspectives",
-    title: "Japan, Considered",
-    destinations: "Tokyo · Kyoto · Naoshima",
-    type: "Culture & cuisine",
-    price: "$3,920",
-    duration: "12 days",
-    image: "/__mockup/images/tsai-asia.jpg",
-    details: ["Small ryokan and design-led stays", "A private tea ceremony in Kyoto", "Rail passes, reservations and pacing handled"],
+    category: "Family Vacation Packages" as const,
+    eyebrow: "Easy days / more time together",
+    title: "Family Vacation Packages",
+    destinations: "Flexible stays · Easy transfers · Room to play",
+    type: "Comfort & connection",
+    price: "$2,180",
+    duration: "7–10 days",
+    image: "/__mockup/images/tsai-north-america.jpg",
+    details: ["Age-friendly pacing with space for everyone", "Comfortable stays and simple transport", "Activities balanced for shared memories and downtime"],
     accent: "from-[#c57258] to-[#6a3e52]",
   },
   {
-    region: "Europe" as const,
-    eyebrow: "Sea air / long lunches",
-    title: "The Mediterranean Edit",
-    destinations: "Amalfi · Puglia · Sicily",
-    type: "Coast & character",
-    price: "$3,480",
-    duration: "9 days",
+    category: "Honeymoon Trips" as const,
+    eyebrow: "Slow mornings / just the two of you",
+    title: "Honeymoon Trips",
+    destinations: "Private escapes · Beautiful stays · Golden hours",
+    type: "Romance & renewal",
+    price: "$3,980",
+    duration: "8–12 days",
     image: "/__mockup/images/tsai-europe.jpg",
-    details: ["A private boat day along the coast", "Hand-picked family-run stays", "The tables worth crossing town for"],
+    details: ["Beautiful stays chosen for comfort and privacy", "Romantic experiences with room to linger", "Thoughtful touches for a once-in-a-lifetime journey"],
     accent: "from-[#3c7890] to-[#1d405c]",
   },
   {
-    region: "North America" as const,
-    eyebrow: "Wild edges / clear air",
-    title: "Pacific Northwest",
-    destinations: "Vancouver · Tofino · Whistler",
-    type: "Nature & renewal",
-    price: "$2,640",
-    duration: "8 days",
-    image: "/__mockup/images/tsai-north-america.jpg",
-    details: ["Forest cabins and oceanfront stays", "A flexible route built around the weather", "Local makers, trails and quiet coves"],
+    category: "Group Travel Plans" as const,
+    eyebrow: "Shared journeys / smoother logistics",
+    title: "Group Travel Plans",
+    destinations: "Friends · Family reunions · Celebrations",
+    type: "Together, better",
+    price: "$1,890",
+    duration: "6–10 days",
+    image: "/__mockup/images/tsai-asia.jpg",
+    details: ["One clear plan that works for the whole group", "Flexible options for different interests and needs", "Bookings and on-the-ground support kept beautifully simple"],
     accent: "from-[#71836e] to-[#213f4c]",
   },
 ];
 
 export function Packages() {
-  const [region, setRegion] = useState<Region>("All");
+  const [category, setCategory] = useState<PackageCategory>("All");
   const [openPackage, setOpenPackage] = useState<string | null>(null);
   const [inquiry, setInquiry] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
   const visiblePackages = useMemo(
-    () => region === "All" ? packages : packages.filter((item) => item.region === region),
-    [region],
+    () => category === "All" ? packages : packages.filter((item) => item.category === category),
+    [category],
   );
 
   function sendInquiry() {
@@ -79,7 +79,7 @@ export function Packages() {
           <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
               <div className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#f26430]">
-                <span className="h-px w-8 bg-[#f26430]" /> Starting points, never limits
+                <span className="h-px w-8 bg-[#f26430]" /> A package for every kind of journey
               </div>
               <h1 className="max-w-3xl font-['Playfair_Display'] text-5xl leading-[0.98] tracking-[-0.045em] text-[#092544] sm:text-6xl lg:text-[76px]">
                 Go somewhere<br /><span className="text-[#f26430]">worth remembering.</span>
@@ -87,7 +87,7 @@ export function Packages() {
             </div>
             <div className="max-w-md lg:pb-2">
               <p className="text-lg leading-7 text-[#092544]/72">
-                Curated travel experiences, clear pricing, and simple booking — everything you need to plan your next journey with confidence.
+                 Choose the kind of journey you&apos;re planning, then let us shape the details around your people, pace, and priorities.
               </p>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#092544]/55">
                 <span>500+ successful trips</span><span>99% happy travelers</span><span>50+ destinations</span>
@@ -96,18 +96,18 @@ export function Packages() {
           </div>
         </div>
         <div className="mx-auto flex max-w-[1180px] flex-col gap-4 px-6 pb-5 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#092544]/60">
-            <SlidersHorizontal size={15} className="text-[#f26430]" /> Browse by region
+             <div className="flex items-center gap-2 text-xs font-semibold text-[#092544]/60">
+             <SlidersHorizontal size={15} className="text-[#f26430]" /> Browse by package
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filter packages">
-            {(["All", "Africa", "Asia", "Europe", "North America"] as Region[]).map((item) => (
+           <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filter package categories">
+             {(["All", "International Tours", "Family Vacation Packages", "Honeymoon Trips", "Group Travel Plans"] as PackageCategory[]).map((item) => (
               <button
                 key={item}
                 type="button"
                 role="tab"
-                aria-selected={region === item}
-                onClick={() => setRegion(item)}
-                className={`whitespace-nowrap rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-all hover:-translate-y-0.5 ${region === item ? "border-[#092544] bg-[#092544] text-[#f8f6f1]" : "border-[#092544]/15 bg-transparent text-[#092544]/65 hover:border-[#f26430] hover:text-[#f26430]"}`}
+                 aria-selected={category === item}
+                 onClick={() => setCategory(item)}
+                 className={`whitespace-nowrap rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-all hover:-translate-y-0.5 ${category === item ? "border-[#092544] bg-[#092544] text-[#f8f6f1]" : "border-[#092544]/15 bg-transparent text-[#092544]/65 hover:border-[#f26430] hover:text-[#f26430]"}`}
               >
                 {item}
               </button>
@@ -125,7 +125,7 @@ export function Packages() {
                 <div className="relative h-52 overflow-hidden sm:h-60">
                   <img src={item.image} alt={`${item.title} travel experience`} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className={`absolute inset-0 bg-gradient-to-br ${item.accent} opacity-25 mix-blend-multiply`} />
-                  <div className="absolute left-5 top-5 rounded-full bg-[#f8f6f1]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#092544]">{item.region}</div>
+                   <div className="absolute left-5 top-5 rounded-full bg-[#f8f6f1]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#092544]">{item.category}</div>
                   <div className="absolute bottom-5 left-5 text-white drop-shadow-md">
                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/85">{item.eyebrow}</p>
                     <h2 className="mt-1 font-['Playfair_Display'] text-3xl tracking-[-0.03em]">{item.title}</h2>
@@ -146,7 +146,7 @@ export function Packages() {
                   <div className="my-5 flex items-center gap-5 border-y border-[#092544]/10 py-3 text-[11px] font-semibold text-[#092544]/62">
                     <span className="flex items-center gap-2"><Compass size={14} className="text-[#f26430]" /> {item.duration}</span>
                     <span className="h-3 w-px bg-[#092544]/15" />
-                    <span>Flights not included</span>
+                       <span>Designed around you</span>
                   </div>
                   <div className={`${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"} grid transition-all duration-300`}>
                     <div className="overflow-hidden">
@@ -157,10 +157,10 @@ export function Packages() {
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <button type="button" onClick={() => setOpenPackage(isOpen ? null : item.title)} className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#092544]/62 transition-colors hover:text-[#f26430]">
-                      {isOpen ? "Hide details" : "See what's included"} <ChevronDown size={14} className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                       {isOpen ? "Hide details" : "See what&apos;s included"} <ChevronDown size={14} className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </button>
                     <button type="button" onClick={() => { setInquiry(item.title); setSent(false); }} className="inline-flex items-center gap-2 rounded-full bg-[#092544] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#f8f6f1] transition-colors hover:bg-[#f26430]">
-                      Customize <ArrowRight size={13} />
+                       Customize package <ArrowRight size={13} />
                     </button>
                   </div>
                 </div>
