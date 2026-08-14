@@ -4,56 +4,86 @@ import { ArrowRight, Check, ChevronDown, Clock3, MessageCircle, Search } from "l
 
 const faqs = [
   {
-    category: "Getting started",
-    question: "How does the planning process work?",
+    category: "Why use a travel advisor",
+    question: "Why use a Travel Advisor?",
     answer:
-      "It starts with a relaxed discovery call so we can understand your pace, priorities, and the kind of moments you want to remember. We then shape a considered itinerary, walk you through every choice, and refine it together before anything is booked.",
+      "Planning should be joyful — not overwhelming. We manage details, tailor your trip, and save you time.",
   },
   {
-    category: "Getting started",
-    question: "What kind of trips can you plan?",
+    category: "Why use a travel advisor",
+    question: "What else do you provide besides activities?",
     answer:
-      "From a first family adventure to a milestone escape or a multi-country journey, we plan around you. Our network spans 50+ destinations, with specialists who know the details that make each place feel effortless rather than packaged.",
+      "In addition to activities, we curate complete travel experiences including major sporting events, concerts, nightlife, cultural experiences, dining recommendations, and special occasion planning tailored to each trip.",
   },
   {
-    category: "Planning & quotes",
-    question: "How are custom itineraries prepared?",
+    category: "Why use a travel advisor",
+    question: "Do you provide support during the trip?",
     answer:
-      "Every itinerary is prepared around your dates, interests, pace, and support needs. We explain the plan clearly before anything is confirmed, so you can make decisions with confidence.",
+      "Yes. We provide ongoing support throughout your trip and will be available via phone, email, and WhatsApp to assist with any questions, itinerary updates, or travel-related concerns during your holiday; based on the package you choose.",
   },
   {
-    category: "Planning & quotes",
-    question: "Can you arrange flights, stays, and experiences?",
+    category: "Why use a travel advisor",
+    question: "Do you travel with clients to the destination?",
     answer:
-      "Your itinerary can include any combination of flights, stays, transfers, guides, and experiences. We build it around what is useful to you, so you are never tied to a pre-set bundle or an activity you would rather skip.",
+      "Yes, we can accompany clients on selected trips upon request. In these cases, clients will be responsible for covering the travel-related expenses for our team member, including flights, accommodation, meals, and any applicable travel costs. This service is ideal for group trips, special occasions, or clients who would prefer additional support during their travels.",
   },
   {
-    category: "Your trip",
-    question: "Can you customize a package around my interests?",
+    category: "Your itinerary",
+    question: "What is included in a tour package?",
     answer:
-      "Absolutely. Tell us what makes a trip feel like yours—slow mornings, local food, design, hiking, art, or a little of everything. We edit the route and rhythm until it feels personal, not simply popular.",
+      "All TSai Travel packages include a personalised itinerary tailored to your travel style and destination. Depending upon the package selected, additional services may include booking assistance, accessibility planning, safety guidance, event planning, real-time travel support, daily check-ins, and travel companion services. The level of support varies by package.",
   },
   {
-    category: "Your trip",
-    question: "When should I start planning and booking?",
+    category: "Your itinerary",
+    question: "What type of travel itineraries do you offer?",
     answer:
-      "For the widest choice, we recommend starting three to six months ahead. We can often work with shorter timelines too, especially when you are flexible. For peak-season journeys and hard-to-get stays, earlier is kinder to your options and flexibility.",
+      "We create personalised travel itineraries for a wide range of travellers and travel styles. Whether you’re planning a solo adventure, a romantic getaway, a family holiday, a group trip, or a luxury escape, we tailor every itinerary to your interests, budget, pace and preferences.",
   },
   {
-    category: "While traveling",
-    question: "Will I have support while I am away?",
+    category: "Your itinerary",
+    question: "How are itineraries created?",
     answer:
-      "Yes. You will have a clear digital itinerary and a human point of contact before and during your trip. If a connection changes or plans need a thoughtful pivot, you will not be left to solve it alone.",
+      "Clients submit a booking enquiry with their destination, travel group details, interests, and preferences. We then contact them via their preferred method to discuss and present a customised itinerary tailored to their needs, while keeping the process simple and efficient with minimal back-and-forth communication.",
   },
   {
-    category: "Changes",
-    question: "What is your cancellation policy?",
+    category: "Your itinerary",
+    question: "Can you help plan special celebrations and surprises?",
     answer:
-      "Each supplier has its own terms, which we make visible before you confirm. We will help you understand the options, recommend travel protection where appropriate, and advocate for you when plans change.",
+      "Yes! We can help you plan special occasions such as birthdays, anniversaries, proposals, engagements, honeymoons, and other celebrations by incorporating memorable experiences into your personalised itinerary. Our goal is to help make your trip as special and stress-free as possible.",
+  },
+  {
+    category: "Payments & changes",
+    question: "What payment methods do you accept?",
+    answer:
+      "We accept PayPal, bank transfers, and secure online payments for your convenience.",
+  },
+  {
+    category: "Payments & changes",
+    question: "Is full payment due immediately?",
+    answer:
+      "Yes. Payment is required upfront. Our itineraries are customised specifically for each client, so payment is required before we begin planning and creating your personalised travel itinerary.",
+  },
+  {
+    category: "Payments & changes",
+    question: "Can I cancel my booking?",
+    answer:
+      "If a client chooses to cancel Sai Travel services after work has commenced, no refund of planning fees will be provided. Cancellations must be submitted in writing. Any supplier bookings already made are subject to the individual supplier’s cancellation and refund terms.",
+  },
+  {
+    category: "Payments & changes",
+    question: "Will I receive a refund after cancellation?",
+    answer:
+      "All planning, consultation, and itinerary design fees charged by Sai Travel are non-refundable once work has commenced. This includes research, itinerary development, supplier communications, and time spent coordinating travel arrangements.",
+  },
+  {
+    category: "Payments & changes",
+    question: "Can I change my travel dates later?",
+    answer:
+      "Requests to change travel dates, destinations, or major itinerary components may be treated as a cancellation and re-engagement of services. Additional planning fees may apply depending on the scope of changes requested.",
   },
 ];
 
-const categories = ["All questions", "Getting started", "Planning & quotes", "Your trip", "While traveling", "Changes"];
+const categories = ["All questions", "Why use a travel advisor", "Your itinerary", "Payments & changes"];
 
 export function FAQ() {
   const [open, setOpen] = useState(0);
