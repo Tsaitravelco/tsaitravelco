@@ -107,7 +107,7 @@ export function Home() {
           </div>
         </div>
         <div className="mx-auto mt-20 grid max-w-[1180px] grid-cols-1 border-y border-[#092544]/15 sm:grid-cols-3">
-          {[["500+", "successful trips", "Built around real people, not packages."], ["99%", "happy travelers", "The measure we care about most."], ["50+", "top destinations", "And still finding new favourites."]].map(([metric, label, copy]) => (
+          {[["125+", "successful trips", "Built around real people, not packages."], ["99%", "happy travelers", "The measure we care about most."], ["50+", "top destinations", "And still finding new favourites."]].map(([metric, label, copy]) => (
             <div key={label} className="group border-b border-[#092544]/15 px-2 py-8 sm:border-b-0 sm:border-r sm:px-8 sm:first:pl-0 sm:last:border-r-0">
               <p className="font-['Playfair_Display'] text-5xl text-[#f26430] transition-transform group-hover:-translate-y-1">{metric}</p>
               <p className="mt-2 text-xs font-bold uppercase tracking-[0.16em] text-[#092544]">{label}</p>

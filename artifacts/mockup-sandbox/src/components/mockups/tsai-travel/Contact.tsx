@@ -33,7 +33,7 @@ export function Contact() {
             </p>
           </div>
           <div className="mt-12 flex flex-wrap gap-x-10 gap-y-3 border-t border-white/15 pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/55">
-            <span className="flex items-center gap-2"><Check size={14} className="text-[#f7a27f]" /> 500+ successful trips</span>
+            <span className="flex items-center gap-2"><Check size={14} className="text-[#f7a27f]" /> 125+ successful trips</span>
             <span className="flex items-center gap-2"><Check size={14} className="text-[#f7a27f]" /> 99% happy travelers</span>
             <span className="flex items-center gap-2"><Check size={14} className="text-[#f7a27f]" /> 50+ destinations</span>
           </div>

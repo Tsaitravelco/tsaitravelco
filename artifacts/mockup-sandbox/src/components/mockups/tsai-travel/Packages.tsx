@@ -86,7 +86,7 @@ export function Packages() {
                  Choose the kind of journey you&apos;re planning, then let us shape the details around your people, pace, and priorities.
               </p>
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#092544]/55">
-                <span>500+ successful trips</span><span>99% happy travelers</span><span>50+ destinations</span>
+                <span>125+ successful trips</span><span>99% happy travelers</span><span>50+ destinations</span>
               </div>
             </div>
           </div>

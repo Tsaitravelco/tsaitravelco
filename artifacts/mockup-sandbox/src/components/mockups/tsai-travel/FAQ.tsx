@@ -121,7 +121,7 @@ export function FAQ() {
               “Travel With Confidence — Every Trip Planned With Care and Clarity”
             </p>
             <div className="mt-7 flex items-center gap-5 border-t border-white/15 pt-5 text-[10px] font-bold uppercase tracking-[0.15em] text-white/55">
-              <span>500+ successful trips</span><span className="h-1 w-1 rounded-full bg-[#f26430]" /><span>99% happy travelers</span>
+              <span>125+ successful trips</span><span className="h-1 w-1 rounded-full bg-[#f26430]" /><span>99% happy travelers</span>
             </div>
           </div>
         </div>
