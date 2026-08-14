@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Facebook, Instagram, Menu, Music2, X } from "lucide-react";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -118,6 +118,14 @@ export function AppLayout({ children, active = "Home" }: AppLayoutProps) {
             <p className="mt-6 max-w-xs text-sm leading-6 text-white/62">
                Thoughtful planning, transparent guidance, and a human touch for every mile ahead.
             </p>
+             <div className="mt-7">
+               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#f7a27f]">Follow along</p>
+               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/65">
+                 <a href="https://www.instagram.com/tsaitravelco?igsh=dzUwd2h5ZG9zaGk5&utm_source=qr" target="_blank" rel="noreferrer" aria-label="Follow Tsai Travel Co. on Instagram" className="inline-flex items-center gap-2 transition-colors hover:text-white"><Instagram size={14} /> Instagram</a>
+                 <a href="https://www.tiktok.com/@saitravelco?_r=1&_t=ZS-98lWkoQsScq" target="_blank" rel="noreferrer" aria-label="Follow Tsai Travel Co. on TikTok" className="inline-flex items-center gap-2 transition-colors hover:text-white"><Music2 size={14} /> TikTok</a>
+                 <a href="https://facebook.com/share/1br5wUSyiq/?mibextid=wwXlfr" target="_blank" rel="noreferrer" aria-label="Follow Tsai Travel Co. on Facebook" className="inline-flex items-center gap-2 transition-colors hover:text-white"><Facebook size={14} /> Facebook</a>
+               </div>
+             </div>
           </div>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#f7a27f]">Explore</p>
