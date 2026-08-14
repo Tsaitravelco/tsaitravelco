@@ -204,7 +204,7 @@ export function About() {
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f26430] font-['Playfair_Display'] text-2xl text-white">C</div>
               <div>
                 <h3 className="font-['Playfair_Display'] text-2xl text-[#092544]">Chawndra</h3>
-                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f26430]">VP, Business Development</p>
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f26430]">Director of Sales &amp; Marketing</p>
                 <p className="mt-2 text-sm text-[#092544]/55">Helping more travellers find the right way into the world.</p>
               </div>
             </article>
