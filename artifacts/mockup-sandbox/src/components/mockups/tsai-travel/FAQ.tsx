@@ -16,16 +16,16 @@ const faqs = [
       "From a first family adventure to a milestone escape or a multi-country journey, we plan around you. Our network spans 50+ destinations, with specialists who know the details that make each place feel effortless rather than packaged.",
   },
   {
-    category: "Pricing",
-    question: "How much does travel planning cost?",
+    category: "Planning & quotes",
+    question: "How are custom itineraries prepared?",
     answer:
-      "Your planning fee depends on the trip's length and complexity, and we will always explain it clearly before we begin. You will receive a transparent, itemized proposal with no surprise markups buried in the details.",
+      "Every itinerary is prepared around your dates, interests, pace, and support needs. We explain the plan clearly before anything is confirmed, so you can make decisions with confidence.",
   },
   {
-    category: "Pricing",
-    question: "Are flights, hotels, and experiences included?",
+    category: "Planning & quotes",
+    question: "Can you arrange flights, stays, and experiences?",
     answer:
-      "Your proposal can include any combination of flights, stays, transfers, guides, and experiences. We build it around what is useful to you, so you are never paying for a pre-set bundle or an activity you would rather skip.",
+      "Your itinerary can include any combination of flights, stays, transfers, guides, and experiences. We build it around what is useful to you, so you are never tied to a pre-set bundle or an activity you would rather skip.",
   },
   {
     category: "Your trip",
@@ -37,7 +37,7 @@ const faqs = [
     category: "Your trip",
     question: "When should I start planning and booking?",
     answer:
-      "For the widest choice, we recommend starting three to six months ahead. We can often work with shorter timelines too, especially when you are flexible. For peak-season journeys and hard-to-get stays, earlier is kinder to both your options and your budget.",
+      "For the widest choice, we recommend starting three to six months ahead. We can often work with shorter timelines too, especially when you are flexible. For peak-season journeys and hard-to-get stays, earlier is kinder to your options and flexibility.",
   },
   {
     category: "While traveling",
@@ -53,7 +53,7 @@ const faqs = [
   },
 ];
 
-const categories = ["All questions", "Getting started", "Pricing", "Your trip", "While traveling", "Changes"];
+const categories = ["All questions", "Getting started", "Planning & quotes", "Your trip", "While traveling", "Changes"];
 
 export function FAQ() {
   const [open, setOpen] = useState(0);
@@ -134,7 +134,7 @@ export function FAQ() {
             <p className="mt-4 text-sm leading-6 text-[#092544]/60">We believe planning should feel exciting, not like another admin task.</p>
             <div className="mt-10 grid gap-5 text-xs text-[#092544]/65">
               <span className="flex items-center gap-3"><Clock3 size={16} className="text-[#f26430]" /> Thoughtful response within 2 days</span>
-              <span className="flex items-center gap-3"><Check size={16} className="text-[#f26430]" /> Clear pricing before you commit</span>
+               <span className="flex items-center gap-3"><Check size={16} className="text-[#f26430]" /> Clear planning before you commit</span>
               <span className="flex items-center gap-3"><MessageCircle size={16} className="text-[#f26430]" /> A real person on your side</span>
             </div>
           </aside>

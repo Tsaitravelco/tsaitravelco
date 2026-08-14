@@ -12,7 +12,7 @@ const values = [
   {
     number: "02",
     title: "Clarity is part of the journey.",
-    copy: "Every recommendation comes with context, honest pricing, and a plan B. You should know what you are choosing and why it fits.",
+     copy: "Every recommendation comes with context, honest guidance, and a plan B. You should know what you are choosing and why it fits.",
     icon: ShieldCheck,
   },
   {
@@ -24,7 +24,7 @@ const values = [
 ];
 
 const faqs = [
-  ["Do you plan fully custom trips?", "Yes. We shape each journey around your dates, interests, energy, and budget — from a thoughtful first draft to the final details."],
+  ["Do you plan fully custom trips?", "Yes. We shape each journey around your dates, interests, energy, and comfort — from a thoughtful first draft to the final details."],
   ["How does the planning process begin?", "A relaxed 20-minute conversation. Tell us what has been on your mind, and we will share an honest point of view on where to go next."],
   ["Can you help while we are travelling?", "Every client receives a clear digital itinerary and a direct line to our team for the moments when plans need a human touch."],
 ];

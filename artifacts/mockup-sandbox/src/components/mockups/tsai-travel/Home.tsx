@@ -46,7 +46,7 @@ const regions = [
 const faqs = [
   ["What does custom planning include?", "We listen first, then shape the route, stays, transfers, experiences, and thoughtful extras around how you actually like to travel."],
   ["How far in advance should we reach out?", "For most trips, eight to twelve weeks gives us the best range of options. For peak-season journeys or multi-country trips, earlier is always kinder to the details."],
-  ["Will I know the price before booking?", "Always. Your proposal is clear about what is included, what is optional, and what you can expect to pay before anything is confirmed."],
+  ["Will I know what is included?", "Always. We explain what is included, what is optional, and how each part fits your journey before anything is confirmed."],
 ];
 
 export function Home() {
@@ -69,7 +69,7 @@ export function Home() {
               <span className="block italic text-[#f7a27f]">World Your Way</span>
             </h1>
             <p className="mt-8 max-w-[470px] text-base leading-7 text-white/72 sm:text-lg">
-              Curated travel experiences, clear pricing, and simple booking — everything you need to plan your next journey with confidence.
+               Curated travel experiences, thoughtful planning, and simple booking — everything you need to plan your next journey with confidence.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a href="#contact" className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#f26430] px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white transition-all hover:-translate-y-1 hover:bg-[#ff7541]">

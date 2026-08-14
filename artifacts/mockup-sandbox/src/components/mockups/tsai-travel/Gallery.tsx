@@ -147,7 +147,7 @@ export function Gallery() {
               Your next chapter is somewhere out there.
             </h2>
             <p className="mt-5 max-w-[540px] text-sm leading-7 text-white/58">
-              Tell us what you want to feel, see, and remember. We’ll come back with a considered route, clear pricing, and no guesswork.
+               Tell us what you want to feel, see, and remember. We’ll come back with a considered route, clear next steps, and no guesswork.
             </p>
           </div>
           <button

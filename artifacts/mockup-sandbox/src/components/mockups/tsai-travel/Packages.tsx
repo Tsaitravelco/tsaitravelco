@@ -1,63 +1,68 @@
 import { useMemo, useState } from "react";
 import { AppLayout } from "./_shared/AppLayout";
-import { ArrowRight, Check, ChevronDown, Compass, MessageCircle, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, Check, Compass, MessageCircle, SlidersHorizontal, X } from "lucide-react";
 
-type PackageCategory = "All" | "International Tours" | "Family Vacation Packages" | "Honeymoon Trips" | "Group Travel Plans";
+type PackageCategory = "All" | "Planning support" | "Concierge support" | "Travel companion" | "Events & places";
 
 const packages = [
   {
-    category: "International Tours" as const,
-    eyebrow: "Many places / one seamless story",
-    title: "International Tours",
-    destinations: "Africa · Asia · Europe · The Americas",
-    type: "Multi-country discovery",
-    price: "$3,250",
-    duration: "10–14 days",
-    image: "/__mockup/images/tsai-africa.jpg",
-    details: ["Multi-country itineraries shaped around your pace", "Culturally informed local experiences", "Stays, transfers and reservations coordinated"],
+    category: "Planning support" as const,
+    eyebrow: "Independent travel / thoughtful preparation",
+    title: "Essential Travel Package",
+    service: "Itinerary design",
+    description: "The Basic Itinerary Package is created for travellers who require an expertly designed itinerary without any booking assistance. This package includes a three to seven day customised itinerary that outlines cultural expectations, safety guidance, neighbourhood assessments, medical and embassy information, and personalised recommendations for restaurants, sightseeing, and activities. It allows the client to travel independently with confidence and clarity.",
+    image: "/__mockup/images/tsai-home-hero.jpg",
     accent: "from-[#d66c3e] to-[#7d3e2e]",
   },
   {
-    category: "Family Vacation Packages" as const,
-    eyebrow: "Easy days / more time together",
-    title: "Family Vacation Packages",
-    destinations: "Flexible stays · Easy transfers · Room to play",
-    type: "Comfort & connection",
-    price: "$2,180",
-    duration: "7–10 days",
-    image: "/__mockup/images/tsai-north-america.jpg",
-    details: ["Age-friendly pacing with space for everyone", "Comfortable stays and simple transport", "Activities balanced for shared memories and downtime"],
+    category: "Concierge support" as const,
+    eyebrow: "Itinerary / bookings / pre-departure",
+    title: "Complete Concierge Package",
+    service: "Full trip coordination",
+    description: "The Standard Concierge Package is suited to clients who want both an itinerary and help with booking essential elements of their trip. This package includes full itinerary design as well as coordination for accommodation, transport, and selected activities where available. It also includes budget planning and pre-departure support to ensure the trip is organised, smooth, and stress-free.",
+    image: "/__mockup/images/tsai-africa.jpg",
     accent: "from-[#c57258] to-[#6a3e52]",
   },
   {
-    category: "Honeymoon Trips" as const,
-    eyebrow: "Slow mornings / just the two of you",
-    title: "Honeymoon Trips",
-    destinations: "Private escapes · Beautiful stays · Golden hours",
-    type: "Romance & renewal",
-    price: "$3,980",
-    duration: "8–12 days",
-    image: "/__mockup/images/tsai-europe.jpg",
-    details: ["Beautiful stays chosen for comfort and privacy", "Romantic experiences with room to linger", "Thoughtful touches for a once-in-a-lifetime journey"],
+    category: "Concierge support" as const,
+    eyebrow: "Continuous support / before and during travel",
+    title: "Signature Concierge Package",
+    service: "Premium trip support",
+    description: "The Premium Concierge Package is a comprehensive service designed for travellers who want continuous support before and during their trip. In addition to itinerary curation and booking assistance, clients receive real-time messaging support for the duration of their travel, help with unexpected changes, and restaurant reservations where possible. Daily check-ins are provided to ensure continuous reassurance and guidance throughout the trip.",
+    image: "/__mockup/images/tsai-asia.jpg",
     accent: "from-[#3c7890] to-[#1d405c]",
   },
   {
-    category: "Group Travel Plans" as const,
-    eyebrow: "Shared journeys / smoother logistics",
-    title: "Group Travel Plans",
-    destinations: "Friends · Family reunions · Celebrations",
-    type: "Together, better",
-    price: "$1,890",
-    duration: "6–10 days",
-    image: "/__mockup/images/tsai-asia.jpg",
-    details: ["One clear plan that works for the whole group", "Flexible options for different interests and needs", "Bookings and on-the-ground support kept beautifully simple"],
+    category: "Travel companion" as const,
+    eyebrow: "Reassurance / organisation / companionship",
+    title: "Travel Companion Package",
+    service: "Travel Buddy support",
+    description: "The Travel Buddy Package provides clients with the option of having Sai accompany them throughout their trip. This includes emotional support, organisation assistance, personal safety reassurance, photography help, and companionship. All travel expenses must be covered by the client.",
+    image: "/__mockup/images/tsai-europe.jpg",
     accent: "from-[#71836e] to-[#213f4c]",
+  },
+  {
+    category: "Events & places" as const,
+    eyebrow: "Concerts / sport / theatre / exhibitions",
+    title: "Events & Experiences Package",
+    service: "Event travel planning",
+    description: "This package is ideal for travellers attending concerts, sports events, theatre productions, or exhibitions. Tsai Travel researches ticket options, recommends safe seating areas, locates suitable accommodations near the event venue, and plans safe and efficient transport routes.",
+    image: "/__mockup/images/tsai-gallery-kyoto.jpg",
+    accent: "from-[#6a3e52] to-[#251c39]",
+  },
+  {
+    category: "Events & places" as const,
+    eyebrow: "Mountain railways / alpine lakes / fresh air",
+    title: "Swiss Alps Mountain Lakes",
+    service: "Destination experience",
+    description: "Ride scenic mountain railways, hike crystal-clear alpine lakes, and breathe in some of Europe’s purest air.",
+    image: "/__mockup/images/tsai-north-america.jpg",
+    accent: "from-[#3c7890] to-[#213f4c]",
   },
 ];
 
 export function Packages() {
   const [category, setCategory] = useState<PackageCategory>("All");
-  const [openPackage, setOpenPackage] = useState<string | null>(null);
   const [inquiry, setInquiry] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
@@ -100,7 +105,7 @@ export function Packages() {
              <SlidersHorizontal size={15} className="text-[#f26430]" /> Browse by package
           </div>
            <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filter package categories">
-             {(["All", "International Tours", "Family Vacation Packages", "Honeymoon Trips", "Group Travel Plans"] as PackageCategory[]).map((item) => (
+             {(["All", "Planning support", "Concierge support", "Travel companion", "Events & places"] as PackageCategory[]).map((item) => (
               <button
                 key={item}
                 type="button"
@@ -118,9 +123,7 @@ export function Packages() {
 
       <section className="mx-auto max-w-[1180px] px-6 py-8 lg:px-8 lg:py-12">
         <div className="grid gap-5 md:grid-cols-2">
-          {visiblePackages.map((item, index) => {
-            const isOpen = openPackage === item.title;
-            return (
+          {visiblePackages.map((item, index) => (
               <article key={item.title} className="group overflow-hidden rounded-[2px] border border-[#092544]/12 bg-[#fbfaf7] shadow-[0_12px_35px_rgba(9,37,68,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_45px_rgba(9,37,68,0.12)]">
                 <div className="relative h-52 overflow-hidden sm:h-60">
                   <img src={item.image} alt={`${item.title} travel experience`} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -133,45 +136,24 @@ export function Packages() {
                   <span className="absolute bottom-5 right-5 rounded-full bg-[#f26430] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-white">0{index + 1}</span>
                 </div>
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-semibold text-[#092544]">{item.destinations}</p>
-                      <p className="mt-1 text-xs text-[#092544]/55">{item.type}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#092544]/45">From</p>
-                      <p className="mt-0.5 font-['DM_Sans'] text-xl font-bold text-[#092544]">{item.price}</p>
-                    </div>
+                  <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f26430]">
+                    <Compass size={14} /> {item.service}
                   </div>
-                  <div className="my-5 flex items-center gap-5 border-y border-[#092544]/10 py-3 text-[11px] font-semibold text-[#092544]/62">
-                    <span className="flex items-center gap-2"><Compass size={14} className="text-[#f26430]" /> {item.duration}</span>
-                    <span className="h-3 w-px bg-[#092544]/15" />
-                       <span>Designed around you</span>
-                  </div>
-                  <div className={`${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"} grid transition-all duration-300`}>
-                    <div className="overflow-hidden">
-                      <ul className="mb-5 space-y-2 border-l-2 border-[#f26430]/45 pl-4 text-xs leading-5 text-[#092544]/70">
-                        {item.details.map((detail) => <li key={detail} className="flex gap-2"><Check size={14} className="mt-0.5 shrink-0 text-[#f26430]" />{detail}</li>)}
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <button type="button" onClick={() => setOpenPackage(isOpen ? null : item.title)} className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#092544]/62 transition-colors hover:text-[#f26430]">
-                       {isOpen ? "Hide details" : "See what&apos;s included"} <ChevronDown size={14} className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                    </button>
+                  <p className="mt-4 text-sm leading-6 text-[#092544]/68">{item.description}</p>
+                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#092544]/10 pt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#092544]/50">
+                    <span className="flex items-center gap-2"><Check size={14} className="text-[#f26430]" /> Custom itinerary</span>
                     <button type="button" onClick={() => { setInquiry(item.title); setSent(false); }} className="inline-flex items-center gap-2 rounded-full bg-[#092544] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#f8f6f1] transition-colors hover:bg-[#f26430]">
-                       Customize package <ArrowRight size={13} />
+                      Ask about this package <ArrowRight size={13} />
                     </button>
                   </div>
                 </div>
               </article>
-            );
-          })}
+          ))}
         </div>
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-l-2 border-[#f26430] bg-[#f0ede5] px-5 py-5 sm:flex-row sm:items-center sm:px-7">
           <div>
             <p className="text-sm font-bold text-[#092544]">Every package is a conversation starter.</p>
-            <p className="mt-1 text-xs leading-5 text-[#092544]/65">Change the pace, add a few days, swap the style of stay — our planners shape it around you.</p>
+            <p className="mt-1 text-xs leading-5 text-[#092544]/65">Change the pace, add a few days, swap the style of stay — our planners shape every itinerary around you.</p>
           </div>
           <a href="#contact" className="inline-flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f26430] hover:text-[#092544]">Plan from scratch <ArrowRight size={14} /></a>
         </div>

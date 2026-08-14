@@ -116,7 +116,7 @@ export function AppLayout({ children, active = "Home" }: AppLayoutProps) {
               </div>
             </div>
             <p className="mt-6 max-w-xs text-sm leading-6 text-white/62">
-              Thoughtful planning, transparent pricing, and a human touch for every mile ahead.
+               Thoughtful planning, transparent guidance, and a human touch for every mile ahead.
             </p>
           </div>
           <div>
