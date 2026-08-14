@@ -105,7 +105,7 @@ export function About() {
                 </div>
                 <div>
                   <p className="text-sm font-semibold">Tarisai</p>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/50">Founder & CEO</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/50">Founder &amp; Chief Strategist</p>
                 </div>
               </div>
               <p className="mt-7 text-sm leading-6 text-white/60">
@@ -196,8 +196,8 @@ export function About() {
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#092544] font-['Playfair_Display'] text-2xl text-[#f7a27f]">T</div>
               <div>
                 <h3 className="font-['Playfair_Display'] text-2xl text-[#092544]">Tarisai</h3>
-                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f26430]">Founder & CEO</p>
-                <p className="mt-2 text-sm text-[#092544]/55">Lived insight, cultural curiosity, and a calm hand for the details.</p>
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f26430]">Founder &amp; Chief Strategist</p>
+                <p className="mt-2 text-sm text-[#092544]/55">Shaping the vision, weaving cultural insight into thoughtful journeys, and keeping every detail moving with intention.</p>
               </div>
             </article>
             <article className="flex items-center gap-5 border border-[#092544]/12 bg-[#f1ede5] p-5">
@@ -205,7 +205,7 @@ export function About() {
               <div>
                 <h3 className="font-['Playfair_Display'] text-2xl text-[#092544]">Chawndra</h3>
                 <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f26430]">Director of Sales &amp; Marketing</p>
-                <p className="mt-2 text-sm text-[#092544]/55">Helping more travellers find the right way into the world.</p>
+                <p className="mt-2 text-sm text-[#092544]/55">Connecting travellers with thoughtful journeys through clear guidance, warm relationships, and purposeful storytelling.</p>
               </div>
             </article>
           </div>
