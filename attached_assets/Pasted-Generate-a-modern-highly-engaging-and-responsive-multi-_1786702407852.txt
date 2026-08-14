@@ -1,0 +1,36 @@
+Generate a modern, highly engaging, and responsive multi-page website for Tsai Travel Company, a premium travel planning and booking agency specializing in curated global travel packages, clear pricing, and seamless customer onboarding.
+
+Business & Brand Vibe:
+
+Identity: Trustworthy, adventurous, sophisticated, and human-centric.
+
+Color Palette: Deep navy/midnight blue as the primary anchor, paired with a warm sunset accent (gold or coral) for CTAs, and a clean, high-contrast light background.
+
+Typography: Modern sans-serif hierarchy (bold, clean display fonts for headings paired with highly legible body text).
+
+Site Architecture & Core Pages:
+Build a fluid multi-page navigation structure including: Home, About Us, Gallery, Packages, FAQ, and Contact Us, featuring a persistent header with logo and a clear conversion-focused "Contact Us" call-to-action.
+
+Content & Messaging Requirements:
+
+Hero / Value Proposition: Must lead with a strong brand promise focused on clarity and confidence.
+
+Tagline: "Travel With Confidence — Every Trip Planned With Care and Clarity"
+
+Headline: "Explore the World Your Way"
+
+Subtext: "Curated travel experiences, clear pricing, and simple booking — everything you need to plan your next journey with confidence."
+
+Credibility & Social Proof: Highlight company scale and customer satisfaction metrics early (e.g., targeting milestones of 500+ successful trips, 99% happy travelers, and 50+ top global destinations).
+
+Core Offerings (Travel Packages): Showcase four primary regional destinations with rich descriptive copy that highlights unique cultural and experiential value:
+
+Africa: Safaris, wildlife conservation, ancient history, and luxury escapes (Kenya, Tanzania, Zanzibar, South Africa).
+
+Asia: A blend of ancient traditions and modern hubs (Japan, Thailand, Dubai, India, Singapore).
+
+Europe: History, romance, and diverse regional travel (Paris, Venice, Greece, Spain).
+
+North America: Iconic urban centers, national parks, and tropical getaways (New York, Canada, Mexico, the Caribbean).
+
+Conversion Focus: Integrate clear pathways for prospective travelers to easily initiate contact, request custom packages, or ask questions across every key section.
