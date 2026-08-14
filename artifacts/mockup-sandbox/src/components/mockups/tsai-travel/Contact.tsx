@@ -65,7 +65,7 @@ export function Contact() {
                 <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#092544]/45">Our promise</p><p className="mt-1 text-sm font-semibold text-[#092544]">A thoughtful reply within 2 business days.</p></div>
               </div>
             </div>
-            <p className="mt-10 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#092544]/45"><MapPin size={14} className="text-[#f26430]" /> San Francisco · Working worldwide</p>
+            <p className="mt-10 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#092544]/45"><MapPin size={14} className="text-[#f26430]" /> Australia-based · Working worldwide</p>
           </aside>
 
           <div className="rounded-[2px] border border-[#092544]/12 bg-white/45 p-6 shadow-[0_18px_50px_rgba(9,37,68,0.06)] sm:p-9">
