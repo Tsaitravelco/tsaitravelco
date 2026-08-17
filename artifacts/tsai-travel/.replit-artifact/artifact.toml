@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Tsai Travel Co. Website"
+description = "Premium multi-page travel planning and booking website for Tsai Travel Co., an Australia-based travel agency. Features Home, About Us, Gallery, Packages, FAQ, and Contact Us pages with full brand design: deep navy, coral/orange, and warm cream palette, Playfair Display serif headings, smooth interactions, package inquiry modals, gallery filters, FAQ search and accordion, and a contact form."
+version = "1.0.0"
+id = "artifacts/tsai-travel"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19196
+
+[services.development]
+run = "pnpm --filter @workspace/tsai-travel run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tsai-travel", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/tsai-travel/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19196"
+BASE_PATH = "/"
