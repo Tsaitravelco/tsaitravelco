@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/mobile/"
+title = "Tsai Travel Mobile"
+description = "A mobile companion app for Tsai Travel Co. Travelers browse the five travel packages, explore the journey journal gallery, read FAQs, and send trip inquiries — all in the brand's navy/coral look with Playfair Display headings."
+version = "1.0.0"
+id = "artifacts/tsai-travel-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/mobile/" ]
+localPort = 25780
+
+[services.development]
+run = "pnpm --filter @workspace/tsai-travel-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tsai-travel-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/tsai-travel-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "25780"
+BASE_PATH = "/mobile/"
