@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { ArrowRight, Check, Clock3, Mail, MapPin, Phone, Send } from "lucide-react";
+import { submitContactInquiry } from "@/lib/contact";
 
 const destinations = ["Japan", "Italy", "Portugal", "New Zealand", "Southeast Asia", "Not sure yet"];
 const timings = ["Next 3 months", "3–6 months", "6–12 months", "Just exploring"];
@@ -9,10 +10,30 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [destination, setDestination] = useState("");
   const [timing, setTiming] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setError("");
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      await submitContactInquiry({
+        name: String(formData.get("name") ?? ""),
+        email: String(formData.get("email") ?? ""),
+        destination,
+        timing,
+        message: String(formData.get("message") ?? ""),
+        source: "Contact page",
+      });
+      setSubmitted(true);
+    } catch (submissionError) {
+      setError(submissionError instanceof Error ? submissionError.message : "Something went wrong. Please try again shortly.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -84,9 +105,10 @@ export default function ContactPage() {
                   <label className="block"><span className="field-label">When are you thinking?</span><select required value={timing} onChange={(e) => setTiming(e.target.value)} className="field-input"><option value="">Choose a timeframe</option>{timings.map((item) => <option key={item}>{item}</option>)}</select></label>
                 </div>
                 <label className="block"><span className="field-label">A little more about the trip</span><textarea required name="message" rows={5} placeholder="Who are you traveling with? What would make this feel unforgettable?" className="field-input resize-none" /></label>
+                 {error && <p role="alert" className="rounded-sm bg-[#f26430]/10 px-4 py-3 text-sm text-[#b53f1d]">{error}</p>}
                 <div className="flex flex-col items-start justify-between gap-4 border-t border-[#092544]/10 pt-6 sm:flex-row sm:items-center">
                   <p className="max-w-xs text-[11px] leading-5 text-[#092544]/48">By sending this, you&apos;re starting a conversation — not committing to a booking.</p>
-                  <button type="submit" className="group inline-flex items-center gap-3 rounded-full bg-[#f26430] px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-transform hover:-translate-y-0.5 hover:bg-[#dc5324]">Send inquiry <Send size={15} className="transition-transform group-hover:translate-x-0.5" /></button>
+                   <button type="submit" disabled={sending} className="group inline-flex items-center gap-3 rounded-full bg-[#f26430] px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-transform hover:-translate-y-0.5 hover:bg-[#dc5324] disabled:cursor-wait disabled:opacity-60">{sending ? "Sending..." : "Send inquiry"} <Send size={15} className="transition-transform group-hover:translate-x-0.5" /></button>
                 </div>
               </form>
             ) : (

@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import { AppLayout } from "@/components/AppLayout";
 import { ArrowRight, Check, Compass, MessageCircle, SlidersHorizontal, X } from "lucide-react";
+import { submitContactInquiry } from "@/lib/contact";
 
 type PackageCategory = "All" | "Planning support" | "Concierge support" | "Travel companion" | "Events & places";
 
@@ -57,14 +58,34 @@ export default function PackagesPage() {
   const [category, setCategory] = useState<PackageCategory>("All");
   const [inquiry, setInquiry] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const visiblePackages = useMemo(
     () => category === "All" ? packages : packages.filter((item) => item.category === category),
     [category],
   );
 
-  function sendInquiry() {
-    setSent(true);
+  async function sendInquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSending(true);
+    setError("");
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      await submitContactInquiry({
+        name: String(formData.get("name") ?? ""),
+        email: String(formData.get("email") ?? ""),
+        message: String(formData.get("message") ?? ""),
+        packageName: inquiry ?? undefined,
+        source: "Packages page",
+      });
+      setSent(true);
+    } catch (submissionError) {
+      setError(submissionError instanceof Error ? submissionError.message : "Something went wrong. Please try again shortly.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -134,7 +155,7 @@ export default function PackagesPage() {
                   <p className="mt-4 text-sm leading-6 text-[#092544]/68">{item.description}</p>
                   <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#092544]/10 pt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#092544]/50">
                     <span className="flex items-center gap-2"><Check size={14} className="text-[#f26430]" /> Custom itinerary</span>
-                    <button type="button" onClick={() => { setInquiry(item.title); setSent(false); }} className="inline-flex items-center gap-2 rounded-full bg-[#092544] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#f8f6f1] transition-colors hover:bg-[#f26430]">
+                   <button type="button" onClick={() => { setInquiry(item.title); setSent(false); setError(""); }} className="inline-flex items-center gap-2 rounded-full bg-[#092544] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#f8f6f1] transition-colors hover:bg-[#f26430]">
                       Ask about this package <ArrowRight size={13} />
                     </button>
                   </div>
@@ -161,11 +182,12 @@ export default function PackagesPage() {
             {sent ? (
               <div className="mt-7 rounded-sm bg-[#e8eee8] p-5 text-sm leading-6 text-[#092544]"><Check className="mb-2 text-[#f26430]" />Thank you — a travel editor will be in touch within one business day.</div>
             ) : (
-              <form className="mt-6 space-y-4" onSubmit={(event) => { event.preventDefault(); sendInquiry(); }}>
-                <input required placeholder="Your name" className="w-full border-b border-[#092544]/20 bg-transparent px-0 py-3 text-sm outline-none placeholder:text-[#092544]/38 focus:border-[#f26430]" />
-                <input required type="email" placeholder="Email address" className="w-full border-b border-[#092544]/20 bg-transparent px-0 py-3 text-sm outline-none placeholder:text-[#092544]/38 focus:border-[#f26430]" />
-                <textarea placeholder="What would make this trip feel like yours?" rows={3} className="w-full resize-none border-b border-[#092544]/20 bg-transparent px-0 py-3 text-sm outline-none placeholder:text-[#092544]/38 focus:border-[#f26430]" />
-                <button type="submit" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f26430] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-transform hover:-translate-y-0.5">Ask a travel editor <MessageCircle size={14} /></button>
+              <form className="mt-6 space-y-4" onSubmit={sendInquiry}>
+                <input required name="name" placeholder="Your name" className="w-full border-b border-[#092544]/20 bg-transparent px-0 py-3 text-sm outline-none placeholder:text-[#092544]/38 focus:border-[#f26430]" />
+                <input required name="email" type="email" placeholder="Email address" className="w-full border-b border-[#092544]/20 bg-transparent px-0 py-3 text-sm outline-none placeholder:text-[#092544]/38 focus:border-[#f26430]" />
+                <textarea required name="message" placeholder="What would make this trip feel like yours?" rows={3} className="w-full resize-none border-b border-[#092544]/20 bg-transparent px-0 py-3 text-sm outline-none placeholder:text-[#092544]/38 focus:border-[#f26430]" />
+                {error && <p role="alert" className="text-sm text-[#b53f1d]">{error}</p>}
+                <button type="submit" disabled={sending} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f26430] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-60">{sending ? "Sending..." : "Ask a travel editor"} <MessageCircle size={14} /></button>
               </form>
             )}
           </div>

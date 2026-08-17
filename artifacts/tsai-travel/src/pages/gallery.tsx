@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Check, ChevronDown, MapPin, SlidersHorizontal, X } from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
+import { submitContactInquiry } from "@/lib/contact";
 
 type Region = "All regions" | "Europe" | "Asia" | "Africa" | "Americas";
 
@@ -46,10 +47,34 @@ export default function GalleryPage() {
   const [active, setActive] = useState<Region>("All regions");
   const [requestOpen, setRequestOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const visible = useMemo(
     () => (active === "All regions" ? entries : entries.filter((entry) => entry.region === active)),
     [active],
   );
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSending(true);
+    setError("");
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      await submitContactInquiry({
+        name: String(formData.get("name") ?? ""),
+        email: String(formData.get("email") ?? ""),
+        destination: String(formData.get("destination") ?? ""),
+        message: "Visitor requested a curated trip inspired by the journey journal.",
+        source: "Gallery page",
+      });
+      setSubmitted(true);
+    } catch (submissionError) {
+      setError(submissionError instanceof Error ? submissionError.message : "Something went wrong. Please try again shortly.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <AppLayout>
@@ -153,7 +178,7 @@ export default function GalleryPage() {
           </div>
           <button
             type="button"
-            onClick={() => { setRequestOpen(true); setSubmitted(false); }}
+             onClick={() => { setRequestOpen(true); setSubmitted(false); setError(""); }}
             className="inline-flex items-center justify-center gap-3 rounded-full bg-[#f26430] px-6 py-4 text-[11px] font-bold uppercase tracking-[0.15em] text-white shadow-[0_12px_30px_rgba(242,100,48,.22)] transition duration-300 hover:-translate-y-1 hover:bg-[#ff7741]"
           >
             Request a curated trip <ArrowRight size={16} />
@@ -171,18 +196,19 @@ export default function GalleryPage() {
               <>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#f26430]">A good place to begin</p>
                 <h3 className="mt-3 font-['Playfair_Display'] text-4xl">Tell us where your mind is wandering.</h3>
-                <form className="mt-7 space-y-4" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
-                  <input required placeholder="Your name" className="w-full border-b border-[#092544]/20 bg-transparent px-1 py-3 text-sm outline-none placeholder:text-[#092544]/40 focus:border-[#f26430]" />
-                  <input required type="email" placeholder="Email address" className="w-full border-b border-[#092544]/20 bg-transparent px-1 py-3 text-sm outline-none placeholder:text-[#092544]/40 focus:border-[#f26430]" />
+                <form className="mt-7 space-y-4" onSubmit={handleSubmit}>
+                  <input required name="name" placeholder="Your name" className="w-full border-b border-[#092544]/20 bg-transparent px-1 py-3 text-sm outline-none placeholder:text-[#092544]/40 focus:border-[#f26430]" />
+                  <input required name="email" type="email" placeholder="Email address" className="w-full border-b border-[#092544]/20 bg-transparent px-1 py-3 text-sm outline-none placeholder:text-[#092544]/40 focus:border-[#f26430]" />
                   <div className="relative">
-                    <select className="w-full appearance-none border-b border-[#092544]/20 bg-transparent px-1 py-3 text-sm text-[#092544]/70 outline-none focus:border-[#f26430]">
-                      <option>Where are you thinking about?</option>
+                    <select required name="destination" defaultValue="" className="w-full appearance-none border-b border-[#092544]/20 bg-transparent px-1 py-3 text-sm text-[#092544]/70 outline-none focus:border-[#f26430]">
+                      <option value="">Where are you thinking about?</option>
                       {filters.slice(1).map((filter) => <option key={filter}>{filter}</option>)}
                     </select>
                     <ChevronDown className="pointer-events-none absolute right-1 top-3" size={16} />
                   </div>
-                  <button type="submit" className="mt-4 flex w-full items-center justify-center gap-2 bg-[#092544] px-5 py-4 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#f26430]">
-                    Send my starting point <ArrowRight size={15} />
+                  {error && <p role="alert" className="text-sm text-[#b53f1d]">{error}</p>}
+                  <button type="submit" disabled={sending} className="mt-4 flex w-full items-center justify-center gap-2 bg-[#092544] px-5 py-4 text-[11px] font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#f26430] disabled:cursor-wait disabled:opacity-60">
+                    {sending ? "Sending..." : "Send my starting point"} <ArrowRight size={15} />
                   </button>
                 </form>
               </>

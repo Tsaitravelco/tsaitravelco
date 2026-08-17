@@ -1,1 +1,2 @@
+- [Separate API artifact routing](api-routing.md) — proxy `/api/*` in dev and require explicit JSON success to prevent SPA fallback false positives.
 - [Tsai Travel production site](tsai-travel-site.md) — six-page React/Wouter site at artifacts/tsai-travel; images must live in public/images/ not public/ root.

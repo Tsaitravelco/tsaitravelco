@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import { AppLayout } from "@/components/AppLayout";
+import { submitContactInquiry } from "@/lib/contact";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -54,7 +55,30 @@ export default function HomePage() {
   const [activeRegion, setActiveRegion] = useState("Africa");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const selected = regions.find((region) => region.name === activeRegion) ?? regions[0];
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSending(true);
+    setError("");
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      await submitContactInquiry({
+        name: String(formData.get("name") ?? ""),
+        email: String(formData.get("email") ?? ""),
+        message: String(formData.get("message") ?? ""),
+        source: "Home page",
+      });
+      setSent(true);
+    } catch (submissionError) {
+      setError(submissionError instanceof Error ? submissionError.message : "Something went wrong. Please try again shortly.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <AppLayout>
@@ -193,7 +217,7 @@ export default function HomePage() {
             <p className="mt-6 max-w-[400px] text-sm leading-7 text-white/62">No polished itinerary required. A place, a feeling, a date on the calendar — that&apos;s enough to begin.</p>
             <div className="mt-10 flex items-center gap-3 text-sm text-white/70"><Mail size={16} className="text-[#f7a27f]" /> hello@tsaitravelco.com</div>
           </div>
-          <form onSubmit={(event) => { event.preventDefault(); setSent(true); }} className="rounded-[3px] border border-white/15 bg-white/[0.06] p-6 sm:p-9">
+          <form onSubmit={handleSubmit} className="rounded-[3px] border border-white/15 bg-white/[0.06] p-6 sm:p-9">
             {sent ? (
               <div className="flex min-h-[270px] flex-col items-center justify-center text-center"><div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f26430]"><Check size={22} /></div><h3 className="mt-5 font-['Playfair_Display'] text-3xl">We&apos;ll be in touch.</h3><p className="mt-3 max-w-xs text-sm leading-6 text-white/60">Your first step toward somewhere remarkable is safely with us.</p></div>
             ) : (
@@ -203,7 +227,8 @@ export default function HomePage() {
                   <label className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">Email address<input required type="email" name="email" placeholder="you@example.com" className="mt-2 w-full border-b border-white/25 bg-transparent px-0 py-3 text-sm font-normal normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#f7a27f]" /></label>
                 </div>
                 <label className="mt-6 block text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">Where are you dreaming of?<textarea required name="message" rows={3} placeholder="Tell us a little about the journey..." className="mt-2 w-full resize-none border-b border-white/25 bg-transparent px-0 py-3 text-sm font-normal normal-case tracking-normal text-white outline-none placeholder:text-white/35 focus:border-[#f7a27f]" /></label>
-                <button type="submit" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f26430] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] transition-all hover:-translate-y-1 hover:bg-[#ff7541]">Request a custom package <Send size={14} /></button>
+                {error && <p role="alert" className="mt-5 text-sm text-[#f7a27f]">{error}</p>}
+                <button type="submit" disabled={sending} className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f26430] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] transition-all hover:-translate-y-1 hover:bg-[#ff7541] disabled:cursor-wait disabled:opacity-60">{sending ? "Sending..." : "Request a custom package"} <Send size={14} /></button>
               </>
             )}
           </form>
