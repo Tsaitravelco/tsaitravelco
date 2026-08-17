@@ -68,7 +68,7 @@ export default function AboutPage() {
               <Link to="/contact" className="group inline-flex items-center gap-3 rounded-full bg-[#f26430] px-6 py-4 text-[11px] font-bold uppercase tracking-[.16em] text-white shadow-[0_14px_28px_rgba(242,100,48,.2)] transition-all hover:-translate-y-1 hover:bg-[#d95122]">
                 Meet your trip planner <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <a href="#approach" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-[#092544] transition-colors hover:text-[#f26430]">
+              <Link to="/about" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-[#092544] transition-colors hover:text-[#f26430]">
                 Our approach <ArrowDownRight size={16} />
               </a>
             </div>
